@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sonemeter"
+version = "0.1.0"
+description = "ISO 532-1 (Zwicker, time-varying) loudness analysis for music files, quantifying perceived loudness with time-segment and Bark-band breakdowns."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = [
+    "mosqito>=1.2",
+    "soundfile>=0.12",
+    "librosa>=0.10",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+sonemeter = "sonemeter.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sonemeter = ["default_config.yaml"]

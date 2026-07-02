@@ -1,0 +1,40 @@
+# Sonemeter default configuration.
+# Copy and edit this file, then pass with `sonemeter analyze track.wav --config my.yaml`.
+
+# ----------------------------------------------------------------------------
+# Calibration (dBFS -> dB SPL)
+# ----------------------------------------------------------------------------
+# ISO 532-1 needs an absolute sound pressure. A digital music file only carries
+# a relative level (dBFS), so we fix a mapping from a full-scale sine (0 dBFS,
+# peak amplitude 1.0) to a chosen SPL. In "relative comparison" usage the exact
+# value only shifts all results uniformly, so any consistent value is fine; keep
+# it in a realistic range (~90-100 dB) so the Zwicker non-linearities behave
+# naturally. 94 dB SPL is used because a full-scale sine then has RMS ~= 1 Pa.
+calibration:
+  full_scale_spl_db: 94.0   # dB SPL of a 0 dBFS full-scale sinusoid
+
+# ----------------------------------------------------------------------------
+# Audio pre-processing
+# ----------------------------------------------------------------------------
+audio:
+  target_fs: 48000          # ISO 532-1 time-varying requires >= 48 kHz
+  downmix: mean             # how to reduce channels: "mean" | "left" | "right"
+  field_type: free          # sound field for loudness: "free" | "diffuse"
+
+# ----------------------------------------------------------------------------
+# Aggregation
+# ----------------------------------------------------------------------------
+aggregation:
+  segment_seconds: 5.0      # fixed-window length for the time-segment breakdown
+  # Bark-range grouping for the low/mid/high summary (in Bark).
+  band_groups:
+    low: [0, 8]
+    mid: [8, 16]
+    high: [16, 24]
+
+# ----------------------------------------------------------------------------
+# Output
+# ----------------------------------------------------------------------------
+output:
+  make_plot: true
+  plot_dpi: 120
